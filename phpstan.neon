@@ -1,0 +1,31 @@
+# Configuración de PHPStan para Análisis Estático de Código
+# PHPStan ayuda a encontrar bugs sin ejecutar el código
+
+parameters:
+    level: 5  # Nivel de strictness (0-9), 5 es un buen balance
+    paths:
+        - app
+        - database/factories
+        - database/seeders
+    
+    # Excluir directorios que no necesitan análisis
+    excludePaths:
+        - app/Console/Kernel.php
+        - app/Http/Middleware
+        - bootstrap
+        - storage
+        - vendor
+    
+    # Configuración para Laravel
+    checkMissingIterableValueType: false
+    checkGenericClassInNonGenericObjectType: false
+    
+    # Ignorar errores específicos (ajusta según necesites)
+    ignoreErrors:
+        - '#Unsafe usage of new static#'
+        - '#PHPDoc tag @var#'
+    
+    # Archivos de configuración de Laravel
+    bootstrapFiles:
+        - vendor/autoload.php
+

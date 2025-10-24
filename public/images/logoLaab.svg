@@ -1,0 +1,15 @@
+<svg width="300" height="120" viewBox="0 0 300 120" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="dots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1.5" fill="#ffffff" opacity="0.3"/>
+    </pattern>
+  </defs>
+  
+  <!-- Fondo azul con patrón de puntos -->
+  <rect width="300" height="120" fill="#1e40af"/>
+  <rect width="300" height="120" fill="url(#dots)"/>
+  
+  <!-- Logo LAAB -->
+  <text x="150" y="60" font-family="Arial, sans-serif" font-size="48" font-weight="bold" fill="white" text-anchor="middle" dominant-baseline="middle">LAAB</text>
+  <text x="150" y="85" font-family="Arial, sans-serif" font-size="18" font-weight="300" fill="white" text-anchor="middle" dominant-baseline="middle">Logo</text>
+</svg>
