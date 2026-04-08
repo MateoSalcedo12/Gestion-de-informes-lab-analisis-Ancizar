@@ -30,6 +30,10 @@
 
         @if(config('adminlte.google_fonts.allowed', true))
             <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
+        @else
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+            <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
         @endif
     @else
         <link rel="stylesheet" href="{{ mix(config('adminlte.laravel_mix_css_path', 'css/app.css')) }}">
@@ -49,6 +53,7 @@
 
     {{-- Custom Stylesheets (post AdminLTE) --}}
     @yield('adminlte_css')
+    <link rel="stylesheet" href="{{ asset('css/lab-theme.css') }}?v=7">
 
     {{-- Favicon --}}
     @if(config('adminlte.use_ico_only'))
@@ -76,6 +81,8 @@
 </head>
 
 <body class="@yield('classes_body')" @yield('body_data')>
+
+    <a href="#main-content" class="lab-skip-link">Saltar al contenido</a>
 
     {{-- Body Content --}}
     @yield('body')

@@ -26,9 +26,9 @@ class UserTest extends TestCase
         parent::setUp();
         
         // Crear roles necesarios para las pruebas
-        Role::create(['name' => 'Administrador']);
-        Role::create(['name' => 'Usuario']);
-        Role::create(['name' => 'Director']);
+        Role::findOrCreate('Administrador', 'web');
+        Role::findOrCreate('Usuario', 'web');
+        Role::findOrCreate('Director', 'web');
     }
 
     /**

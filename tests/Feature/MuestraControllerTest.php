@@ -29,8 +29,8 @@ class MuestraControllerTest extends TestCase
         parent::setUp();
         
         // Crear roles
-        Role::create(['name' => 'Administrador']);
-        Role::create(['name' => 'Usuario']);
+        Role::findOrCreate('Administrador', 'web');
+        Role::findOrCreate('Usuario', 'web');
         
         // Crear usuarios de prueba
         $this->admin = User::factory()->create();

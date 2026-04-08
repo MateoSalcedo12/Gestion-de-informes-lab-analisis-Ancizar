@@ -11,10 +11,10 @@
             </h1>
             <p class="text-muted mb-0">Sistema de gestión integral de muestras y análisis</p>
         </div>
-        <div class="d-flex gap-2">
-            <span class="badge fs-6 px-3 py-2" style="background-color: #3a6d8a; color: white;">
-                <i class="fas fa-check-circle me-1"></i>
-                Sistema Activo
+        <div class="d-flex">
+            <span class="badge fs-6 px-3 py-2 lab-status-badge text-white">
+                <i class="fas fa-check-circle mr-1"></i>
+                Sistema activo
             </span>
         </div>
     </div>
@@ -35,19 +35,19 @@
         @endif
 
         <!-- Métricas Empresariales -->
-        <div class="row mb-4">
+        <div class="row mb-4 lab-metrics-row">
             <div class="col-lg-3 col-md-6 mb-3">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body">
-                        <div class="d-flex align-items-center">
-                            <div class="flex-shrink-0">
+                        <div class="d-flex align-items-center lab-metric-row">
+                            <div class="flex-shrink-0 lab-metric-icon">
                                 <div class="bg-primary bg-gradient rounded-circle p-3">
                                     <i class="fas fa-flask text-white fs-4"></i>
                                 </div>
                             </div>
-                            <div class="flex-grow-1 ms-3">
-                                <h6 class="card-title text-muted mb-1">Análisis Totales</h6>
-                                <h3 class="mb-0 text-primary" id="total-analisis">{{ number_format($estadisticasMuestras['total'] ?? 0, 0, ',', '.') }}</h3>
+                            <div class="lab-metric-body ms-3">
+                                <h6 class="lab-metric-label text-muted mb-1">Análisis Totales</h6>
+                                <h3 class="mb-0 text-primary lab-kpi-value" id="total-analisis">{{ number_format($estadisticasMuestras['total'] ?? 0, 0, ',', '.') }}</h3>
                                 <small class="text-success">
                                     <i class="fas fa-database me-1"></i>Muestras registradas
                                 </small>
@@ -59,15 +59,15 @@
             <div class="col-lg-3 col-md-6 mb-3">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body">
-                        <div class="d-flex align-items-center">
-                            <div class="flex-shrink-0">
+                        <div class="d-flex align-items-center lab-metric-row">
+                            <div class="flex-shrink-0 lab-metric-icon">
                                 <div class="bg-success bg-gradient rounded-circle p-3">
                                     <i class="fas fa-check-circle text-white fs-4"></i>
                                 </div>
                             </div>
-                            <div class="flex-grow-1 ms-3">
-                                <h6 class="card-title text-muted mb-1">Cumplen</h6>
-                                <h3 class="mb-0 text-success" id="total-cumplen">{{ number_format($estadisticasMuestras['completadas'] ?? 0, 0, ',', '.') }}</h3>
+                            <div class="lab-metric-body ms-3">
+                                <h6 class="lab-metric-label text-muted mb-1">Cumplen</h6>
+                                <h3 class="mb-0 text-success lab-kpi-value" id="total-cumplen">{{ number_format($estadisticasMuestras['completadas'] ?? 0, 0, ',', '.') }}</h3>
                                 <small class="text-success">
                                     <i class="fas fa-check-circle me-1"></i><span id="porcentaje-cumplen">{{ ($estadisticasMuestras['total'] ?? 0) > 0 ? round((($estadisticasMuestras['completadas'] ?? 0) / ($estadisticasMuestras['total'] ?? 1)) * 100, 1) : 0 }}</span>% del total
                                 </small>
@@ -79,15 +79,15 @@
             <div class="col-lg-3 col-md-6 mb-3">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body">
-                        <div class="d-flex align-items-center">
-                            <div class="flex-shrink-0">
+                        <div class="d-flex align-items-center lab-metric-row">
+                            <div class="flex-shrink-0 lab-metric-icon">
                                 <div class="bg-warning bg-gradient rounded-circle p-3">
                                     <i class="fas fa-clock text-white fs-4"></i>
                                 </div>
                             </div>
-                            <div class="flex-grow-1 ms-3">
-                                <h6 class="card-title text-muted mb-1">En Análisis</h6>
-                                <h3 class="mb-0 text-warning" id="total-en-analisis">{{ number_format($estadisticasMuestras['en_proceso'] ?? 0, 0, ',', '.') }}</h3>
+                            <div class="lab-metric-body ms-3">
+                                <h6 class="lab-metric-label text-muted mb-1">En Análisis</h6>
+                                <h3 class="mb-0 text-warning lab-kpi-value" id="total-en-analisis">{{ number_format($estadisticasMuestras['en_proceso'] ?? 0, 0, ',', '.') }}</h3>
                                 <small class="text-warning">
                                     <i class="fas fa-clock me-1"></i><span id="porcentaje-en-analisis">{{ ($estadisticasMuestras['total'] ?? 0) > 0 ? round((($estadisticasMuestras['en_proceso'] ?? 0) / ($estadisticasMuestras['total'] ?? 1)) * 100, 1) : 0 }}</span>% del total
                                 </small>
@@ -99,15 +99,15 @@
             <div class="col-lg-3 col-md-6 mb-3">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body">
-                        <div class="d-flex align-items-center">
-                            <div class="flex-shrink-0">
+                        <div class="d-flex align-items-center lab-metric-row">
+                            <div class="flex-shrink-0 lab-metric-icon">
                                 <div class="bg-info bg-gradient rounded-circle p-3">
                                     <i class="fas fa-building text-white fs-4"></i>
                                 </div>
                             </div>
-                            <div class="flex-grow-1 ms-3">
-                                <h6 class="card-title text-muted mb-1">Buenos</h6>
-                                <h3 class="mb-0 text-info" id="total-buenos">{{ number_format($estadisticasMuestras['pendientes'] ?? 0, 0, ',', '.') }}</h3>
+                            <div class="lab-metric-body ms-3">
+                                <h6 class="lab-metric-label text-muted mb-1">Buenos</h6>
+                                <h3 class="mb-0 text-info lab-kpi-value" id="total-buenos">{{ number_format($estadisticasMuestras['pendientes'] ?? 0, 0, ',', '.') }}</h3>
                                 <small class="text-info">
                                     <i class="fas fa-hourglass-half me-1"></i><span id="porcentaje-buenos">{{ ($estadisticasMuestras['total'] ?? 0) > 0 ? round((($estadisticasMuestras['pendientes'] ?? 0) / ($estadisticasMuestras['total'] ?? 1)) * 100, 1) : 0 }}</span>% del total
                                 </small>
@@ -152,7 +152,7 @@
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" onclick="cerrarModalCliente()"><i class="fas fa-times me-1"></i>Cancelar</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal(this.closest('.modal').id)"><i class="fas fa-times me-1"></i>Cancelar</button>
                     <button type="button" class="btn btn-primary" onclick="guardarDatosCliente()"><i class="fas fa-save me-1"></i>Guardar</button>
                     </div>
                 </div>
@@ -391,10 +391,12 @@
         </div>
     </div>
 
+        <main id="main-content" class="lab-dashboard-main" tabindex="-1">
+
         <!-- Mensaje de Bienvenida -->
         <div class="row mb-4">
             <div class="col-12">
-                <div class="alert alert-info border-0 shadow-sm" role="alert" style="background: linear-gradient(to right, #5a8daa, #3a6d8a, #2a5d7a); color: white;">
+                <div class="alert alert-info border-0 shadow-sm lab-welcome-banner" role="alert">
                     <div class="d-flex align-items-center">
                         <i class="fas fa-info-circle fs-4 me-3"></i>
                         <div>
@@ -411,15 +413,15 @@
             <div class="col-12">
                 <div class="card border-0 shadow-sm">
                     <div class="card-header bg-white border-0 py-3">
-                        <div class="d-flex align-items-center justify-content-between">
-                            <div>
-                                <h5 class="card-title mb-1">
-                                    <i class="fas fa-chart-bar text-primary me-2"></i>
+                        <div class="lab-informes-toolbar d-flex flex-wrap align-items-start justify-content-between">
+                            <div class="lab-informes-toolbar-text pr-3 mb-2 mb-sm-0">
+                                <h5 class="card-title mb-1 lab-informes-title">
+                                    <i class="fas fa-chart-bar text-primary me-2" aria-hidden="true"></i>
                                     Gestión de Informes
                                 </h5>
-                                <p class="text-muted mb-0 small">Panel de control para administrar muestras y análisis</p>
+                                <p class="text-muted mb-0 small lab-informes-subtitle">Panel de control para administrar muestras y análisis</p>
                             </div>
-                            <div class="d-flex align-items-center gap-2">
+                            <div class="lab-informes-toolbar-actions d-flex flex-wrap align-items-center justify-content-end">
                                 <a href="{{ route('muestras.mostrar-importar') }}" class="btn btn-accion-personalizado btn-sm" data-tooltip="Importar muestras desde archivo Excel">
                                     <i class="fas fa-upload me-1"></i> Importar Excel
                                 </a>
@@ -442,46 +444,69 @@
                             
                             /* Color personalizado para badges de filtros activos */
                             .badge.bg-light.text-dark.border.rounded-pill {
-                                background-color: #4682B4 !important;
+                                background-color: #0891b2 !important;
                                 color: white !important;
-                                border-color: #4682B4 !important;
+                                border-color: #0e7490 !important;
                             }
                             
                             /* Selector más específico para asegurar que se aplique */
                             .card-body .badge.bg-light.text-dark.border.rounded-pill {
-                                background-color: #4682B4 !important;
+                                background-color: #0891b2 !important;
                                 color: white !important;
-                                border-color: #4682B4 !important;
+                                border-color: #0e7490 !important;
                             }
                             
                             /* Clase personalizada para badges de filtros */
                             .badge-filtro-activo {
-                                background-color: #4682B4 !important;
+                                background-color: #0891b2 !important;
                                 color: white !important;
-                                border-color: #4682B4 !important;
+                                border-color: #0e7490 !important;
                             }
                             
                             /* Color personalizado para botones de acción */
                             .btn-accion-personalizado {
-                                background-color: #4682B4 !important;
-                                border-color: #4682B4 !important;
+                                background-color: #0891b2 !important;
+                                border-color: #0e7490 !important;
                                 color: white !important;
                             }
                             
                             .btn-accion-personalizado:hover {
-                                background-color: #3a6d8a !important;
-                                border-color: #3a6d8a !important;
+                                background-color: #0e7490 !important;
+                                border-color: #164e63 !important;
                                 color: white !important;
                             }
-                            .table-professional th { 
-                                background: #0088A2;
+                            /* Densidad cómoda: cabecera más baja, celdas legibles, sin hover que mueva la fila */
+                            .table-professional th {
+                                background: #164e63;
                                 color: white;
                                 font-weight: 600;
-                                font-size: 0.85rem;
-                                text-transform: uppercase;
-                                letter-spacing: 0.5px;
+                                font-size: 0.8125rem;
+                                text-transform: none;
+                                letter-spacing: 0.02em;
                                 border: none;
-                                padding: 1rem 0.75rem;
+                                padding: 0.45rem 0.5rem;
+                                line-height: 1.35;
+                                vertical-align: middle;
+                            }
+                            .table-professional thead tr:first-child th {
+                                font-size: 0.7rem;
+                                letter-spacing: 0.04em;
+                                text-transform: uppercase;
+                                padding: 0.35rem 0.45rem;
+                            }
+                            .table-professional thead tr:nth-child(2) th {
+                                font-size: 0.78rem;
+                                padding: 0.42rem 0.5rem;
+                            }
+                            .table-professional thead tr:first-child th[rowspan] {
+                                text-transform: none;
+                                letter-spacing: normal;
+                                font-size: 0.8125rem;
+                                padding: 0.45rem 0.4rem;
+                                vertical-align: middle;
+                            }
+                            .table-professional thead tr:first-child th[colspan] {
+                                line-height: 1.25;
                             }
                             
                             /* Estilos para el dropdown de filtros */
@@ -540,15 +565,31 @@
                                 }
                             }
                             .table-professional td {
-                                padding: 0.875rem 0.75rem;
+                                padding: 0.5rem 0.55rem;
                                 vertical-align: middle;
-                                border-color: #f1f3f4;
+                                border-color: #e2e8f0;
+                                font-size: 0.9375rem;
+                                line-height: 1.45;
                             }
                             .table-professional tbody tr:hover {
-                                background-color: #f8f9ff;
-                                transform: translateY(-1px);
-                                box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-                                transition: all 0.2s ease;
+                                background-color: rgba(8, 145, 178, 0.06);
+                                box-shadow: none;
+                                transform: none;
+                                transition: background-color 0.12s ease;
+                            }
+                            .table-professional th:first-child,
+                            .table-professional td:first-child {
+                                padding-left: 0.6rem;
+                                padding-right: 0.45rem;
+                            }
+                            .table-professional td:first-child .form-check-input {
+                                margin-top: 0;
+                                vertical-align: middle;
+                            }
+                            @media (prefers-reduced-motion: reduce) {
+                                .table-professional tbody tr:hover {
+                                    transition: none;
+                                }
                             }
 
                             /* Estilos para los filtros */
@@ -645,13 +686,13 @@
                             }
 
                             .calendar-day.selected {
-                                background-color: #184866;
+                                background-color: #164e63;
                                 color: white;
                             }
 
                             .calendar-day.in-range {
-                                background-color: #e3f2fd;
-                                color: #184866;
+                                background-color: #cffafe;
+                                color: #164e63;
                             }
 
                             .time-selector {
@@ -675,7 +716,7 @@
                             }
 
                             .time-option.selected {
-                                background-color: #184866;
+                                background-color: #164e63;
                                 color: white;
                             }
 
@@ -691,14 +732,14 @@
                             }
 
                             .export-option:hover {
-                                border-color: #184866;
-                                box-shadow: 0 4px 12px rgba(24, 72, 102, 0.15);
+                                border-color: #0891b2;
+                                box-shadow: 0 4px 12px rgba(22, 78, 99, 0.15);
                                 transform: translateY(-2px);
                             }
 
                             .export-option.selected {
-                                border-color: #184866;
-                                background-color: rgba(24, 72, 102, 0.05);
+                                border-color: #0891b2;
+                                background-color: rgba(8, 145, 178, 0.08);
                             }
 
                             #exportBtn:disabled {
@@ -711,8 +752,8 @@
                             }
 
                             .sample-checkbox:checked {
-                                background-color: #184866;
-                                border-color: #184866;
+                                background-color: #0e7490;
+                                border-color: #164e63;
                             }
 
                             /* Botón de cerrar personalizado */
@@ -775,8 +816,8 @@
                         </form>
                         
                         <!-- Barra de Filtros Avanzados -->
-                        <div class="bg-light border-bottom p-3">
-                            <div class="row g-3">
+                        <div class="bg-light border-bottom lab-table-toolbar px-3 py-2">
+                            <div class="row g-2 align-items-center">
                                 <div class="col-md-4">
                                     <div class="input-group">
                                         <span class="input-group-text bg-white border-end-0">
@@ -1065,43 +1106,43 @@
                                 <th rowspan="2" style="width:50px;" class="text-center">
                                     <input type="checkbox" id="selectAll" class="form-check-input">
                                 </th>
-                                <th colspan="2" style="background-color: #184866; color: #fff; text-align: center; font-weight: bold; border: 1px solid #0f2d3d;">
+                                <th colspan="2" style="background-color: #164e63; color: #fff; text-align: center; font-weight: bold; border: 1px solid #0a3c4a;">
                                     TOMA DE MUESTRA
                                 </th>
-                                <th colspan="9" style="background-color: #184866; color: #fff; text-align: center; font-weight: bold; border: 1px solid #0f2d3d;">
+                                <th colspan="9" style="background-color: #164e63; color: #fff; text-align: center; font-weight: bold; border: 1px solid #0a3c4a;">
                                     RECEPCIÓN DE MUESTRA
                                 </th>
-                                <th colspan="2" style="background-color: #184866; color: #fff; text-align: center; font-weight: bold; border: 1px solid #0f2d3d;">
+                                <th colspan="2" style="background-color: #164e63; color: #fff; text-align: center; font-weight: bold; border: 1px solid #0a3c4a;">
                                     SERVICIO
                                 </th>
-                                <th colspan="5" style="background-color: #184866; color: #fff; text-align: center; font-weight: bold; border: 1px solid #0f2d3d;">
+                                <th colspan="5" style="background-color: #164e63; color: #fff; text-align: center; font-weight: bold; border: 1px solid #0a3c4a;">
                                     ANÁLISIS
                                 </th>
-                                <th colspan="4" style="background-color: #184866; color: #fff; text-align: center; font-weight: bold; border: 1px solid #0f2d3d;">
+                                <th colspan="4" style="background-color: #164e63; color: #fff; text-align: center; font-weight: bold; border: 1px solid #0a3c4a;">
                                     REPORTE DE RESULTADOS
                                 </th>
-                                <th colspan="2" style="background-color: #184866; color: #fff; text-align: center; font-weight: bold; border: 1px solid #0f2d3d;">
+                                <th colspan="2" style="background-color: #164e63; color: #fff; text-align: center; font-weight: bold; border: 1px solid #0a3c4a;">
                                     DISPOSICIÓN FINAL DE MUESTRAS
                                 </th>
-                                <th colspan="1" style="background-color: #184866; color: #fff; text-align: center; font-weight: bold; border: 1px solid #0f2d3d;">
+                                <th colspan="1" style="background-color: #164e63; color: #fff; text-align: center; font-weight: bold; border: 1px solid #0a3c4a;">
                                     RESULTADOS DE LABORATORIO
                                 </th>
-                                <th colspan="1" style="background-color: #184866; color: #fff; text-align: center; font-weight: bold; border: 1px solid #0f2d3d;">
+                                <th colspan="1" style="background-color: #164e63; color: #fff; text-align: center; font-weight: bold; border: 1px solid #0a3c4a;">
                                     DATOS DEL CLIENTE
                                 </th>
-                                <th colspan="1" style="background-color: #184866; color: #fff; text-align: center; font-weight: bold; border: 1px solid #0f2d3d;">
+                                <th colspan="1" style="background-color: #164e63; color: #fff; text-align: center; font-weight: bold; border: 1px solid #0a3c4a;">
                                     DESVIACIONES
                                 </th>
-                                <th colspan="1" style="background-color: #184866; color: #fff; text-align: center; font-weight: bold; border: 1px solid #0f2d3d;">
+                                <th colspan="1" style="background-color: #164e63; color: #fff; text-align: center; font-weight: bold; border: 1px solid #0a3c4a;">
                                     OBSERVACIONES
                                 </th>
-                                <th colspan="1" style="background-color: #184866; color: #fff; text-align: center; font-weight: bold; border: 1px solid #0f2d3d;">
+                                <th colspan="1" style="background-color: #164e63; color: #fff; text-align: center; font-weight: bold; border: 1px solid #0a3c4a;">
                                     REGLA DE DECISIÓN
                                 </th>
-                                <th colspan="1" style="background-color: #184866; color: #fff; text-align: center; font-weight: bold; border: 1px solid #0f2d3d;">
+                                <th colspan="1" style="background-color: #164e63; color: #fff; text-align: center; font-weight: bold; border: 1px solid #0a3c4a;">
                                     VERSIÓN
                                 </th>
-                                <th colspan="2" style="background-color: #184866; color: #fff; text-align: center; font-weight: bold; border: 1px solid #0f2d3d;">
+                                <th colspan="2" style="background-color: #164e63; color: #fff; text-align: center; font-weight: bold; border: 1px solid #0a3c4a;">
                                     CONTROL DEL SERVICIO
                                 </th>
                                 <th rowspan="2" style="min-width:100px;" class="text-center">
@@ -1111,24 +1152,24 @@
                             <!-- Fila de encabezados secundarios -->
                             <tr>
                                 <!-- TOMA DE MUESTRA -->
-                                <th style="min-width:120px; background-color: #3a6d8a; color: #fff; border: 1px solid #0f2d3d;">
+                                <th style="min-width:98px; background-color: #3a6d8a; color: #fff; border: 1px solid #0f2d3d;">
                                     <i class="fas fa-calendar me-1"></i>Fecha (aaaa-mm-dd) ins
                                     <i class="fas fa-sort ms-1 opacity-50"></i>
                                 </th>
-                                <th style="min-width:100px; background-color: #3a6d8a; color: #fff; border: 1px solid #0f2d3d;">
+                                <th style="min-width:86px; background-color: #3a6d8a; color: #fff; border: 1px solid #0f2d3d;">
                                     <i class="fas fa-clock me-1"></i>Hora (hh:mm a.m./p.m.)
                                     <i class="fas fa-sort ms-1 opacity-50"></i>
                                 </th>
                                 <!-- RECEPCIÓN DE MUESTRA -->
-                                <th style="min-width:120px; background-color: #3a6d8a; color: #fff; border: 1px solid #0f2d3d;">
+                                <th style="min-width:98px; background-color: #3a6d8a; color: #fff; border: 1px solid #0f2d3d;">
                                     <i class="fas fa-calendar me-1"></i>Fecha (aaaa-mm-dd) asig
                                     <i class="fas fa-sort ms-1 opacity-50"></i>
                                 </th>
-                                <th style="min-width:100px; background-color: #3a6d8a; color: #fff; border: 1px solid #0f2d3d;">
+                                <th style="min-width:86px; background-color: #3a6d8a; color: #fff; border: 1px solid #0f2d3d;">
                                     <i class="fas fa-clock me-1"></i>Hora (hh:mm a.m./p.m.)
                                     <i class="fas fa-sort ms-1 opacity-50"></i>
                                 </th>
-                                <th style="min-width:120px; background-color: #3a6d8a; color: #fff; border: 1px solid #0f2d3d;">
+                                <th style="min-width:98px; background-color: #3a6d8a; color: #fff; border: 1px solid #0f2d3d;">
                                     <i class="fas fa-barcode me-1"></i>Código de la muestra
                                     <i class="fas fa-sort ms-1 opacity-50"></i>
                                 </th>
@@ -1140,19 +1181,19 @@
                                     <i class="fas fa-eye me-1"></i>Aspecto de la Muestra
                                     <i class="fas fa-sort ms-1 opacity-50"></i>
                                 </th>
-                                <th style="min-width:120px; background-color: #3a6d8a; color: #fff; border: 1px solid #0f2d3d;">
+                                <th style="min-width:98px; background-color: #3a6d8a; color: #fff; border: 1px solid #0f2d3d;">
                                     <i class="fas fa-flask me-1"></i>Tipo de Agua
                                     <i class="fas fa-sort ms-1 opacity-50"></i>
                                 </th>
-                                <th style="min-width:120px; background-color: #3a6d8a; color: #fff; border: 1px solid #0f2d3d;">
+                                <th style="min-width:98px; background-color: #3a6d8a; color: #fff; border: 1px solid #0f2d3d;">
                                     <i class="fas fa-user me-1"></i>Recibido por
                                     <i class="fas fa-sort ms-1 opacity-50"></i>
                                 </th>
-                                <th style="min-width:120px; background-color: #3a6d8a; color: #fff; border: 1px solid #0f2d3d;">
+                                <th style="min-width:98px; background-color: #3a6d8a; color: #fff; border: 1px solid #0f2d3d;">
                                     <i class="fas fa-hashtag me-1"></i>No. de recipientes
                                     <i class="fas fa-sort ms-1 opacity-50"></i>
                                 </th>
-                                <th style="min-width:100px; background-color: #3a6d8a; color: #fff; border: 1px solid #0f2d3d;">
+                                <th style="min-width:86px; background-color: #3a6d8a; color: #fff; border: 1px solid #0f2d3d;">
                                     <i class="fas fa-tasks me-1"></i>Estado
                                     <i class="fas fa-sort ms-1 opacity-50"></i>
                                 </th>
@@ -1161,7 +1202,7 @@
                                     <i class="fas fa-file-contract me-1"></i>Parámetros solicitados
                                     <i class="fas fa-sort ms-1 opacity-50"></i>
                                 </th>
-                                <th style="min-width:120px; background-color: #3a6d8a; color: #fff; border: 1px solid #0f2d3d;">
+                                <th style="min-width:98px; background-color: #3a6d8a; color: #fff; border: 1px solid #0f2d3d;">
                                     <i class="fas fa-building me-1"></i>Asigando a
                                     <i class="fas fa-sort ms-1 opacity-50"></i>
                                 </th>
@@ -1174,15 +1215,15 @@
                                     <i class="fas fa-calendar me-1"></i>Fecha de análisis (aaaa-mm-dd)
                                     <i class="fas fa-sort ms-1 opacity-50"></i>
                                 </th>
-                                <th style="min-width:120px; background-color: #3a6d8a; color: #fff; border: 1px solid #0f2d3d;">
+                                <th style="min-width:98px; background-color: #3a6d8a; color: #fff; border: 1px solid #0f2d3d;">
                                     <i class="fas fa-clock me-1"></i>Tiempo real de análisis
                                     <i class="fas fa-sort ms-1 opacity-50"></i>
                                 </th>
-                                <th style="min-width:120px; background-color: #3a6d8a; color: #fff; border: 1px solid #0f2d3d;">
+                                <th style="min-width:98px; background-color: #3a6d8a; color: #fff; border: 1px solid #0f2d3d;">
                                     <i class="fas fa-clock me-1"></i>Tiempo planificado de análisis
                                     <i class="fas fa-sort ms-1 opacity-50"></i>
                                 </th>
-                                <th style="min-width:120px; background-color: #3a6d8a; color: #fff; border: 1px solid #0f2d3d;">
+                                <th style="min-width:98px; background-color: #3a6d8a; color: #fff; border: 1px solid #0f2d3d;">
                                     <i class="fas fa-check-circle me-1"></i>Cumplimiento tiempo análisis
                                     <i class="fas fa-sort ms-1 opacity-50"></i>
                                 </th>
@@ -1199,7 +1240,7 @@
                                     <i class="fas fa-clock me-1"></i>Tiempo servicio (Recepción, entrega)
                                     <i class="fas fa-sort ms-1 opacity-50"></i>
                                 </th>
-                                <th style="min-width:120px; background-color: #3a6d8a; color: #fff; border: 1px solid #0f2d3d;">
+                                <th style="min-width:98px; background-color: #3a6d8a; color: #fff; border: 1px solid #0f2d3d;">
                                     <i class="fas fa-check-circle me-1"></i>Cumplimiento Reporte
                                     <i class="fas fa-sort ms-1 opacity-50"></i>
                                 </th>
@@ -1208,7 +1249,7 @@
                                     <i class="fas fa-calendar me-1"></i>Fecha de disposición (aaaa-mm-dd)
                                     <i class="fas fa-sort ms-1 opacity-50"></i>
                                 </th>
-                                <th style="min-width:120px; background-color: #3a6d8a; color: #fff; border: 1px solid #0f2d3d;">
+                                <th style="min-width:98px; background-color: #3a6d8a; color: #fff; border: 1px solid #0f2d3d;">
                                     <i class="fas fa-user me-1"></i>Responsable
                                     <i class="fas fa-sort ms-1 opacity-50"></i>
                                 </th>
@@ -1254,8 +1295,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                                    {{-- Debug: {{ count($muestras ?? []) }} muestras --}}
-                                    @forelse($muestras ?? [] as $index => $muestra)
+                                    @forelse($muestras ?? collect() as $index => $muestra)
                                     <tr>
                                         <td class="text-center">
                                             <input type="checkbox" class="form-check-input sample-checkbox" value="{{ $muestra->id ?? $index }}" id="sample_{{ $muestra->id ?? $index }}">
@@ -1416,26 +1456,62 @@
                     </table>
         </div>
 
-                        <!-- Footer de la tabla con estadísticas -->
-                        <div class="bg-light border-top p-3">
-                            <div class="row align-items-center">
-                                <div class="col-md-12 text-center">
-                                    <span class="text-muted">
-                                            <i class="fas fa-info-circle me-1"></i>
-                                        @if(request()->hasAny(['fecha_ins_desde', 'fecha_ins_hasta', 'fecha_asig_desde', 'fecha_asig_hasta', 'fecha_asignacion_desde', 'fecha_asignacion_hasta', 'fecha_analisis_desde', 'fecha_analisis_hasta', 'fecha_emision_desde', 'fecha_emision_hasta', 'fecha_disposicion_desde', 'fecha_disposicion_hasta', 'codigo_muestra', 'numero_muestra', 'lugar_toma', 'aspecto', 'tipo_agua', 'recibido_por', 'parametros', 'asignado_a']))
-                                            Mostrando {{ isset($muestras) ? count($muestras) : 0 }} muestras filtradas de {{ $estadisticasMuestras['total'] ?? 0 }} totales
-                                        @else
-                                            Mostrando las primeras {{ isset($muestras) ? count($muestras) : 0 }} muestras de {{ $estadisticasMuestras['total'] ?? 0 }} totales
+                        <!-- Footer de la tabla + paginación -->
+                        <div class="bg-light border-top lab-table-footer">
+                            <div class="px-3 py-2 text-center text-muted small">
+                                <i class="fas fa-info-circle me-1"></i>
+                                @if(isset($muestras) && $muestras instanceof \Illuminate\Pagination\AbstractPaginator)
+                                    @if($muestras->total() > 0)
+                                        Viendo
+                                        <strong>{{ $muestras->firstItem() }}</strong>–<strong>{{ $muestras->lastItem() }}</strong>
+                                        de <strong>{{ number_format($muestras->total(), 0, ',', '.') }}</strong>
+                                        @if($muestras->total() < ($estadisticasMuestras['total'] ?? 0))
+                                            (coinciden con filtros; en el sistema hay {{ number_format($estadisticasMuestras['total'] ?? 0, 0, ',', '.') }})
                                         @endif
-                                        </span>
-                                </div>
+                                    @else
+                                        Sin resultados con los filtros actuales.
+                                    @endif
+                                @else
+                                    Mostrando {{ isset($muestras) ? count($muestras) : 0 }} registros.
+                                @endif
                             </div>
+                            @if(isset($muestras) && $muestras instanceof \Illuminate\Pagination\AbstractPaginator && $muestras->hasPages())
+                                <div class="px-3 pb-2 d-flex flex-wrap justify-content-center align-items-center lab-pagination-bar">
+                                    {{ $muestras->onEachSide(1)->links() }}
+                                </div>
+                            @endif
+                            @if(isset($muestras) && $muestras instanceof \Illuminate\Pagination\AbstractPaginator)
+                                <div class="px-3 pb-3 d-flex flex-wrap justify-content-center align-items-center">
+                                    <form method="get" action="{{ route('admin.dashboard') }}" class="form-inline d-flex align-items-center flex-wrap justify-content-center lab-per-page-form">
+                                        @foreach(request()->except(['page', 'per_page']) as $name => $value)
+                                            @if(is_array($value))
+                                                @foreach($value as $subKey => $subVal)
+                                                    @if(is_int($subKey))
+                                                        <input type="hidden" name="{{ $name }}[]" value="{{ $subVal }}">
+                                                    @else
+                                                        <input type="hidden" name="{{ $name }}[{{ $subKey }}]" value="{{ $subVal }}">
+                                                    @endif
+                                                @endforeach
+                                            @else
+                                                <input type="hidden" name="{{ $name }}" value="{{ $value }}">
+                                            @endif
+                                        @endforeach
+                                        <label for="per_page_select" class="mb-0 mr-2 small text-muted">Registros por página</label>
+                                        <select name="per_page" id="per_page_select" class="form-control form-control-sm" onchange="this.form.submit()">
+                                            @foreach([15, 25, 50, 100] as $n)
+                                                <option value="{{ $n }}" {{ (int) request('per_page', 25) === $n ? 'selected' : '' }}>{{ $n }}</option>
+                                            @endforeach
+                                        </select>
+                                    </form>
+                                </div>
+                            @endif
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
+
+        </main>
 
     <!-- Modal para Selector de Fechas -->
     <div class="modal fade" id="dateTimeModal" tabindex="-1" aria-labelledby="dateTimeModalLabel" aria-hidden="true">
@@ -2084,9 +2160,7 @@
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" onclick="cerrarModalDesviaciones()">
-                        <i class="fas fa-times me-1"></i>Cancelar
-                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal(this.closest('.modal').id)"><i class="fas fa-times me-1"></i>Cancelar</button>
                     <button type="button" class="btn btn-warning" onclick="guardarDesviaciones()">
                         <i class="fas fa-save me-1"></i>Guardar Desviaciones
                     </button>
@@ -2125,9 +2199,7 @@ Los análisis se realizaron conforme a las referencias normativas relacionadas e
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" onclick="cerrarModalObservaciones()">
-                        <i class="fas fa-times me-1"></i>Cancelar
-                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal(this.closest('.modal').id)"><i class="fas fa-times me-1"></i>Cancelar</button>
                     <button type="button" class="btn btn-secondary" onclick="guardarObservaciones()">
                         <i class="fas fa-save me-1"></i>Guardar Observaciones
                     </button>
@@ -2162,9 +2234,7 @@ c) Anexo para Límites Críticos: Cuando los resultados experimentales se aproxi
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" onclick="cerrarModalReglaDecision()">
-                        <i class="fas fa-times me-1"></i>Cancelar
-                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal(this.closest('.modal').id)"><i class="fas fa-times me-1"></i>Cancelar</button>
                     <button type="button" class="btn btn-danger" onclick="guardarReglaDecision()">
                         <i class="fas fa-save me-1"></i>Guardar Regla de Decisión
                     </button>
@@ -2193,9 +2263,7 @@ c) Anexo para Límites Críticos: Cuando los resultados experimentales se aproxi
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" onclick="cerrarModalVersion()">
-                        <i class="fas fa-times me-1"></i>Cancelar
-                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal(this.closest('.modal').id)"><i class="fas fa-times me-1"></i>Cancelar</button>
                     <button type="button" class="btn btn-success" onclick="guardarVersion()">
                         <i class="fas fa-save me-1"></i>Guardar Versión
                     </button>
@@ -2264,9 +2332,7 @@ c) Anexo para Límites Críticos: Cuando los resultados experimentales se aproxi
                     </form>
                 </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" onclick="cerrarModalResultados()">
-                            <i class="fas fa-times me-1"></i>Cancelar
-                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="closeModal(this.closest('.modal').id)"><i class="fas fa-times me-1"></i>Cancelar</button>
                         <button type="button" class="btn btn-primary" onclick="guardarResultadosLaboratorio()">
                             <i class="fas fa-save me-1"></i>Guardar Resultados
                     </button>
@@ -2274,6 +2340,8 @@ c) Anexo para Límites Críticos: Cuando los resultados experimentales se aproxi
             </div>
         </div>
     </div>
+
+    </div>{{-- .container-fluid --}}
 @endsection
 
 @section('adminlte_js')
@@ -3124,42 +3192,60 @@ function showExportSuccess(format, count) {
 }
 
 // Función para cerrar modales
+// Función simplificada y robusta para cerrar modales
 function closeModal(modalId) {
-    const modalElement = document.getElementById(modalId);
-    if (!modalElement) return;
-    
-    // Intentar múltiples métodos para cerrar el modal
     try {
-        // Método 1: jQuery si está disponible (más compatible)
-        if (typeof $ !== 'undefined' && $.fn.modal) {
-            $('#' + modalId).modal('hide');
-        } else {
-            // Método 2: Bootstrap 5 nativo
-            if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
-                const modal = bootstrap.Modal.getInstance(modalElement);
-                if (modal) {
-                    modal.hide();
-                } else {
-                    new bootstrap.Modal(modalElement).hide();
-                }
+        // Si no hay modalId, buscar el modal activo
+        if (!modalId) {
+            const activeModal = document.querySelector('.modal.show');
+            if (activeModal) {
+                modalId = activeModal.id;
             } else {
-                // Método 3: Manual (fallback)
-                modalElement.classList.remove('show');
-                modalElement.style.display = 'none';
-                modalElement.setAttribute('aria-hidden', 'true');
-                modalElement.removeAttribute('aria-modal');
-                
-                // Remover backdrop si existe
-                const backdrop = document.querySelector('.modal-backdrop');
-                if (backdrop) {
-                    backdrop.remove();
-                }
-                
-                // Restaurar scroll del body
-                document.body.classList.remove('modal-open');
-                document.body.style.overflow = '';
+                console.log('No hay modal activo');
+                return;
             }
         }
+        
+        const modalElement = document.getElementById(modalId);
+        if (!modalElement) {
+            console.log('Modal no encontrado:', modalId);
+            return;
+        }
+        
+        console.log('Cerrando modal:', modalId);
+
+        // AdminLTE = Bootstrap 4 + jQuery: jQuery primero (más fiable aquí)
+        if (typeof $ !== 'undefined' && $.fn.modal) {
+            $(modalElement).modal('hide');
+            return;
+        }
+
+        // Bootstrap 5 (si existiera en otro entorno)
+        if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+            const bsModal = bootstrap.Modal.getInstance(modalElement);
+            if (bsModal) {
+                bsModal.hide();
+                return;
+            }
+        }
+        
+        // Método 3: Cerrar manualmente
+        console.log('Cerrando manualmente');
+        modalElement.style.display = 'none';
+        modalElement.classList.remove('show');
+        modalElement.setAttribute('aria-hidden', 'true');
+        
+        // Remover backdrop
+        const backdrop = document.querySelector('.modal-backdrop');
+        if (backdrop) {
+            backdrop.remove();
+        }
+        
+        // Restaurar body
+        document.body.classList.remove('modal-open');
+        document.body.style.overflow = '';
+        document.body.style.paddingRight = '';
+        
     } catch (error) {
         console.error('Error cerrando modal:', error);
     }
@@ -3310,14 +3396,14 @@ function showAlert(type, message) {
     const title = type === 'success' ? '¡Éxito!' : 'Error';
     
     const alertHtml = `
-        <div class="alert ${alertClass} alert-dismissible fade show shadow-lg" role="alert" style="position: fixed; top: 20px; right: 20px; z-index: 9999; min-width: 350px; max-width: 500px;">
+        <div class="alert ${alertClass} alert-dismissible fade show shadow-lg lab-toast-alert" role="alert" style="position: fixed; top: 20px; right: 20px; z-index: 10050; min-width: 350px; max-width: 500px;">
             <div class="d-flex align-items-center">
                 <i class="fas ${icon} me-3 fs-4"></i>
-                <div>
+                <div class="flex-grow-1 pr-2">
                     <h6 class="alert-heading mb-1">${title}</h6>
                     <p class="mb-0">${message}</p>
                 </div>
-                <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert"></button>
+                <button type="button" class="close" data-dismiss="alert" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
             </div>
         </div>
     `;
@@ -3463,12 +3549,12 @@ function mostrarFiltro(filtroId) {
 
 function mostrarModalFecha(campoDesde, campoHasta, titulo) {
     const modalHtml = `
-        <div class="modal fade" id="modalFecha" tabindex="-1">
-            <div class="modal-dialog">
+        <div class="modal fade" id="modalFecha" tabindex="-1" role="dialog">
+            <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
                         <h5 class="modal-title">${titulo}</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
                     </div>
                     <div class="modal-body">
                         <div class="row">
@@ -3500,19 +3586,21 @@ function mostrarModalFecha(campoDesde, campoHasta, titulo) {
     // Agregar nuevo modal
     document.body.insertAdjacentHTML('beforeend', modalHtml);
     
-    // Mostrar modal
-    const modal = new bootstrap.Modal(document.getElementById('modalFecha'));
-    modal.show();
+    if (typeof $ !== 'undefined' && $.fn.modal) {
+        $('#modalFecha').modal('show');
+    } else if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+        new bootstrap.Modal(document.getElementById('modalFecha')).show();
+    }
 }
 
 function mostrarModalTexto(campo, titulo) {
     const modalHtml = `
-        <div class="modal fade" id="modalTexto" tabindex="-1">
-            <div class="modal-dialog">
+        <div class="modal fade" id="modalTexto" tabindex="-1" role="dialog">
+            <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
                         <h5 class="modal-title">${titulo}</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
                     </div>
                     <div class="modal-body">
                         <div class="mb-3">
@@ -3538,9 +3626,11 @@ function mostrarModalTexto(campo, titulo) {
     // Agregar nuevo modal
     document.body.insertAdjacentHTML('beforeend', modalHtml);
     
-    // Mostrar modal
-    const modal = new bootstrap.Modal(document.getElementById('modalTexto'));
-    modal.show();
+    if (typeof $ !== 'undefined' && $.fn.modal) {
+        $('#modalTexto').modal('show');
+    } else if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+        new bootstrap.Modal(document.getElementById('modalTexto')).show();
+    }
 }
 
 function mostrarModalLista(campo, titulo, opciones) {
@@ -3549,17 +3639,17 @@ function mostrarModalLista(campo, titulo, opciones) {
     ).join('');
     
     const modalHtml = `
-        <div class="modal fade" id="modalLista" tabindex="-1">
-            <div class="modal-dialog">
+        <div class="modal fade" id="modalLista" tabindex="-1" role="dialog">
+            <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
                         <h5 class="modal-title">${titulo}</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
                     </div>
                     <div class="modal-body">
                         <div class="mb-3">
                             <label class="form-label">Seleccionar:</label>
-                            <select class="form-select" id="valorLista" name="${campo}">
+                            <select class="form-control" id="valorLista" name="${campo}">
                                 <option value="">-- Seleccionar --</option>
                                 ${opcionesHtml}
                             </select>
@@ -3583,9 +3673,11 @@ function mostrarModalLista(campo, titulo, opciones) {
     // Agregar nuevo modal
     document.body.insertAdjacentHTML('beforeend', modalHtml);
     
-    // Mostrar modal
-    const modal = new bootstrap.Modal(document.getElementById('modalLista'));
-    modal.show();
+    if (typeof $ !== 'undefined' && $.fn.modal) {
+        $('#modalLista').modal('show');
+    } else if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+        new bootstrap.Modal(document.getElementById('modalLista')).show();
+    }
 }
 
 // Función para aplicar filtro de fecha desde el modal de fecha de colección
@@ -3633,10 +3725,12 @@ function aplicarFiltroFecha(campoDesde, campoHasta) {
         if (inputHasta) inputHasta.value = fechaHasta;
     }
     
-    // Cerrar modal
-    const modal = bootstrap.Modal.getInstance(document.getElementById('modalFecha'));
-    modal.hide();
-    
+    if (typeof $ !== 'undefined' && $.fn.modal) {
+        $('#modalFecha').modal('hide');
+    } else {
+        closeModal('modalFecha');
+    }
+
     // Enviar formulario
     form.submit();
 }
@@ -3650,10 +3744,12 @@ function aplicarFiltroTexto(campo) {
         if (input) input.value = valor;
     }
     
-    // Cerrar modal
-    const modal = bootstrap.Modal.getInstance(document.getElementById('modalTexto'));
-    modal.hide();
-    
+    if (typeof $ !== 'undefined' && $.fn.modal) {
+        $('#modalTexto').modal('hide');
+    } else {
+        closeModal('modalTexto');
+    }
+
     // Enviar formulario
     form.submit();
 }
@@ -3667,10 +3763,12 @@ function aplicarFiltroLista(campo) {
         if (input) input.value = valor;
     }
     
-    // Cerrar modal
-    const modal = bootstrap.Modal.getInstance(document.getElementById('modalLista'));
-    modal.hide();
-    
+    if (typeof $ !== 'undefined' && $.fn.modal) {
+        $('#modalLista').modal('hide');
+    } else {
+        closeModal('modalLista');
+    }
+
     // Enviar formulario
     form.submit();
 }
@@ -3724,14 +3822,7 @@ let contadorFilas = 0;
 
 function abrirModalResultados(muestraId) {
     console.log('Abriendo modal para muestra:', muestraId);
-    
-    // Verificar que Bootstrap esté disponible
-    if (typeof bootstrap === 'undefined') {
-        console.error('Bootstrap no está disponible');
-        mostrarNotificacion('Error: Bootstrap no está cargado correctamente', 'error');
-        return;
-    }
-    
+
     // Limpiar el formulario
     document.getElementById('muestra_id').value = muestraId;
     document.getElementById('tablaResultados').innerHTML = '';
@@ -3744,13 +3835,12 @@ function abrirModalResultados(muestraId) {
     // Cargar datos existentes si los hay
     cargarDatosExistentes(muestraId);
     
-    // Mostrar el modal
     const modalElement = document.getElementById('modalResultadosLaboratorio');
-    if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+    if (typeof $ !== 'undefined' && $.fn.modal) {
+        $('#modalResultadosLaboratorio').modal('show');
+    } else if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
         const modal = new bootstrap.Modal(modalElement);
         modal.show();
-    } else if (typeof $ !== 'undefined') {
-        $('#modalResultadosLaboratorio').modal('show');
     } else {
         // Fallback: mostrar manualmente
         modalElement.style.display = 'block';
@@ -3761,14 +3851,7 @@ function abrirModalResultados(muestraId) {
 
 function abrirModalCliente(muestraId) {
     console.log('Abriendo modal de cliente para muestra:', muestraId);
-    
-    // Verificar que Bootstrap esté disponible
-    if (typeof bootstrap === 'undefined') {
-        console.error('Bootstrap no está disponible');
-        mostrarNotificacion('Error: Bootstrap no está cargado correctamente', 'error');
-        return;
-    }
-    
+
     document.getElementById('cliente_muestra_id').value = muestraId;
     // Limpiar inputs
     ['cliente_nombre','cliente_direccion','cliente_telefono','cliente_email'].forEach(id => {
@@ -3800,13 +3883,13 @@ function abrirModalCliente(muestraId) {
             mostrarNotificacion('Error de conexión al cargar datos', 'error');
         });
     
-    // Mostrar el modal
+    // Mostrar el modal (jQuery / BS4 primero)
     const modalElement = document.getElementById('modalCliente');
-    if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+    if (typeof $ !== 'undefined' && $.fn.modal) {
+        $('#modalCliente').modal('show');
+    } else if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
         const modal = new bootstrap.Modal(modalElement);
         modal.show();
-    } else if (typeof $ !== 'undefined') {
-        $('#modalCliente').modal('show');
     } else {
         // Fallback: mostrar manualmente
         modalElement.style.display = 'block';
@@ -3927,9 +4010,17 @@ function abrirModalAgregarMuestra() {
         form.reset();
     }
     
-    // Intentar múltiples métodos para abrir el modal
     try {
-        // Método 1: Bootstrap 5
+        if (typeof $ !== 'undefined' && $.fn.modal) {
+            $('#agregarMuestraModal').modal('show');
+            console.log('Modal abierto con jQuery');
+            return;
+        }
+    } catch (e) {
+        console.log('jQuery modal falló:', e);
+    }
+
+    try {
         if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
             const modal = new bootstrap.Modal(modalElement);
             modal.show();
@@ -3938,17 +4029,6 @@ function abrirModalAgregarMuestra() {
         }
     } catch (e) {
         console.log('Bootstrap 5 falló:', e);
-    }
-    
-    try {
-        // Método 2: jQuery si está disponible
-        if (typeof $ !== 'undefined' && $.fn.modal) {
-            $('#agregarMuestraModal').modal('show');
-            console.log('Modal abierto con jQuery');
-            return;
-        }
-    } catch (e) {
-        console.log('jQuery modal falló:', e);
     }
     
     // Método 3: Abrir manualmente
@@ -3967,44 +4047,7 @@ function abrirModalAgregarMuestra() {
 
 // Función para cerrar el modal de agregar muestra
 function cerrarModalAgregarMuestra() {
-    const modalElement = document.getElementById('agregarMuestraModal');
-    if (!modalElement) return;
-    
-    // Intentar múltiples métodos para cerrar el modal
-    try {
-        // Método 1: Bootstrap 5
-        if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
-            const modal = bootstrap.Modal.getInstance(modalElement);
-            if (modal) {
-                modal.hide();
-                return;
-            }
-        }
-    } catch (e) {
-        console.log('Bootstrap 5 cerrar falló:', e);
-    }
-    
-    try {
-        // Método 2: jQuery
-        if (typeof $ !== 'undefined' && $.fn.modal) {
-            $('#agregarMuestraModal').modal('hide');
-            return;
-        }
-    } catch (e) {
-        console.log('jQuery cerrar falló:', e);
-    }
-    
-    // Método 3: Cerrar manualmente
-    modalElement.style.display = 'none';
-    modalElement.classList.remove('show');
-    modalElement.classList.remove('modal');
-    document.body.classList.remove('modal-open');
-    
-    // Remover backdrop
-    const backdrop = document.querySelector('.modal-backdrop');
-    if (backdrop) {
-        backdrop.remove();
-    }
+    closeModal('agregarMuestraModal');
 }
 
 // Función para guardar nueva muestra
@@ -4101,14 +4144,7 @@ function guardarNuevaMuestra() {
 // Funciones para el modal de Desviaciones
 function abrirModalDesviaciones(muestraId) {
     console.log('Abriendo modal de desviaciones para muestra:', muestraId);
-    
-    // Verificar que Bootstrap esté disponible
-    if (typeof bootstrap === 'undefined') {
-        console.error('Bootstrap no está disponible');
-        mostrarNotificacion('Error: Bootstrap no está cargado correctamente', 'error');
-        return;
-    }
-    
+
     // Limpiar el formulario
     document.getElementById('formDesviaciones').reset();
     document.getElementById('desviaciones_muestra_id').value = muestraId;
@@ -4116,13 +4152,12 @@ function abrirModalDesviaciones(muestraId) {
     // Cargar datos existentes
     cargarDatosDesviaciones(muestraId);
     
-    // Mostrar el modal
     const modalElement = document.getElementById('modalDesviaciones');
-    if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+    if (typeof $ !== 'undefined' && $.fn.modal) {
+        $('#modalDesviaciones').modal('show');
+    } else if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
         const modal = new bootstrap.Modal(modalElement);
         modal.show();
-    } else if (typeof $ !== 'undefined') {
-        $('#modalDesviaciones').modal('show');
     } else {
         // Fallback: mostrar manualmente
         modalElement.style.display = 'block';
@@ -4243,28 +4278,18 @@ function cerrarModalDesviaciones() {
 // Funciones para el modal de Observaciones
 function abrirModalObservaciones(muestraId) {
     console.log('Abriendo modal de observaciones para muestra:', muestraId);
-    
-    // Verificar que Bootstrap esté disponible
-    if (typeof bootstrap === 'undefined') {
-        console.error('Bootstrap no está disponible');
-        mostrarNotificacion('Error: Bootstrap no está cargado correctamente', 'error');
-        return;
-    }
-    
-    // Limpiar el formulario
+
     document.getElementById('formObservaciones').reset();
     document.getElementById('observaciones_muestra_id').value = muestraId;
-    
-    // Cargar datos existentes
+
     cargarDatosObservaciones(muestraId);
-    
-    // Mostrar el modal
+
     const modalElement = document.getElementById('modalObservaciones');
-    if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+    if (typeof $ !== 'undefined' && $.fn.modal) {
+        $('#modalObservaciones').modal('show');
+    } else if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
         const modal = new bootstrap.Modal(modalElement);
         modal.show();
-    } else if (typeof $ !== 'undefined') {
-        $('#modalObservaciones').modal('show');
     } else {
         // Fallback: mostrar manualmente
         modalElement.style.display = 'block';
@@ -4385,28 +4410,18 @@ function cerrarModalObservaciones() {
 // Funciones para el modal de Regla de Decisión
 function abrirModalReglaDecision(muestraId) {
     console.log('Abriendo modal de regla de decisión para muestra:', muestraId);
-    
-    // Verificar que Bootstrap esté disponible
-    if (typeof bootstrap === 'undefined') {
-        console.error('Bootstrap no está disponible');
-        mostrarNotificacion('Error: Bootstrap no está cargado correctamente', 'error');
-        return;
-    }
-    
-    // Limpiar el formulario
+
     document.getElementById('formReglaDecision').reset();
     document.getElementById('regla_decision_muestra_id').value = muestraId;
-    
-    // Cargar datos existentes
+
     cargarDatosReglaDecision(muestraId);
-    
-    // Mostrar el modal
+
     const modalElement = document.getElementById('modalReglaDecision');
-    if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+    if (typeof $ !== 'undefined' && $.fn.modal) {
+        $('#modalReglaDecision').modal('show');
+    } else if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
         const modal = new bootstrap.Modal(modalElement);
         modal.show();
-    } else if (typeof $ !== 'undefined') {
-        $('#modalReglaDecision').modal('show');
     } else {
         // Fallback: mostrar manualmente
         modalElement.style.display = 'block';
@@ -4527,28 +4542,18 @@ function cerrarModalReglaDecision() {
 // Funciones para el modal de Versión
 function abrirModalVersion(muestraId) {
     console.log('Abriendo modal de versión para muestra:', muestraId);
-    
-    // Verificar que Bootstrap esté disponible
-    if (typeof bootstrap === 'undefined') {
-        console.error('Bootstrap no está disponible');
-        mostrarNotificacion('Error: Bootstrap no está cargado correctamente', 'error');
-        return;
-    }
-    
-    // Limpiar el formulario
+
     document.getElementById('formVersion').reset();
     document.getElementById('version_muestra_id').value = muestraId;
-    
-    // Cargar datos existentes
+
     cargarDatosVersion(muestraId);
-    
-    // Mostrar el modal
+
     const modalElement = document.getElementById('modalVersion');
-    if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+    if (typeof $ !== 'undefined' && $.fn.modal) {
+        $('#modalVersion').modal('show');
+    } else if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
         const modal = new bootstrap.Modal(modalElement);
         modal.show();
-    } else if (typeof $ !== 'undefined') {
-        $('#modalVersion').modal('show');
     } else {
         // Fallback: mostrar manualmente
         modalElement.style.display = 'block';
@@ -5034,25 +5039,8 @@ function guardarResultadosLaboratorio() {
     });
 }
 
-// Script de depuración para verificar Bootstrap
 document.addEventListener('DOMContentLoaded', function() {
-    console.log('DOM cargado completamente');
-    console.log('Bootstrap disponible:', typeof bootstrap !== 'undefined');
-    console.log('jQuery disponible:', typeof $ !== 'undefined');
-    
-    if (typeof bootstrap === 'undefined') {
-        console.error('Bootstrap no está disponible. Verificando si está cargado...');
-        // Intentar cargar Bootstrap desde CDN si no está disponible
-        const script = document.createElement('script');
-        script.src = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js';
-        script.onload = function() {
-            console.log('Bootstrap cargado desde CDN');
-        };
-        script.onerror = function() {
-            console.error('Error al cargar Bootstrap desde CDN');
-        };
-        document.head.appendChild(script);
-    }
+    // AdminLTE incluye Bootstrap 4 + jQuery; no cargar Bootstrap 5 por CDN (rompe modales).
 
     // Actualización en tiempo real de estadísticas
     function actualizarEstadisticas() {
@@ -5135,6 +5123,31 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             }
         };
+    
+    // Eventos adicionales para cerrar modales
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            const activeModal = document.querySelector('.modal.show');
+            if (activeModal) {
+                closeModal(activeModal.id);
+            }
+        }
+    });
+    
+    // Botón Cancelar universal: cualquier elemento con [data-close-modal]
+    document.addEventListener('click', function (e) {
+        const trigger = e.target.closest('[data-close-modal]');
+        if (!trigger) return;
+        e.preventDefault();
+        const modalEl = trigger.closest('.modal');
+        if (modalEl && modalEl.id) {
+            closeModal(modalEl.id);
+        } else if (modalEl && typeof $ !== 'undefined' && $.fn.modal) {
+            $(modalEl).modal('hide');
+        }
+    });
+
+    // Compatibilidad con botones que llaman closeModal('id')
 });
 
 // Función para confirmar salida del sistema

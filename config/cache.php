@@ -2,6 +2,15 @@
 
 use Illuminate\Support\Str;
 
+// Forzar uso de archivos para caché cuando se usa SQLite
+$dbConnection = env('DB_CONNECTION', 'sqlite');
+$cacheStore = env('CACHE_STORE', env('CACHE_DRIVER', 'file'));
+
+// SIEMPRE forzar archivos cuando se usa SQLite, sin importar la configuración
+if ($dbConnection === 'sqlite') {
+    $cacheStore = 'file';
+}
+
 return [
 
     /*
@@ -15,7 +24,7 @@ return [
     |
     */
 
-    'default' => env('CACHE_STORE', 'database'),
+    'default' => $cacheStore,
 
     /*
     |--------------------------------------------------------------------------

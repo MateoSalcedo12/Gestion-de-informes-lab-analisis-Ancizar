@@ -16,4 +16,8 @@ return [
     'important' => 'Importante',
     'warning' => 'Advertencia',
     'information' => 'Información',
+
+    'lab_section_main' => 'PRINCIPAL',
+    'lab_section_ops' => 'OPERACIONES',
+    'lab_section_account' => 'CUENTA',
 ];

@@ -3,7 +3,8 @@
 @section('title', 'Crear Usuario')
 
 @section('content_header')
-    <h1>Crear Nuevo Usuario</h1>
+    <h1>Registrar cliente</h1>
+    <p class="text-muted mb-0">Los datos solicitados corresponden al RF1: nombre, correo y contraseña. El rol será <strong>Cliente</strong>.</p>
 @endsection
 
 @section('content')
@@ -42,18 +43,7 @@
                 <input type="password" name="password_confirmation" id="password_confirmation" class="form-control" required>
             </div>
 
-            <div class="form-group">
-                <label for="role">Rol</label>
-                <select name="role" id="role" class="form-control" required>
-                    @foreach($roles as $role)
-                        <option value="{{ $role->name }}" {{ old('role') == $role->name ? 'selected' : '' }}>
-                            {{ ucfirst($role->name) }}
-                        </option>
-                    @endforeach
-                </select>
-            </div>
-
-            <button type="submit" class="btn btn-success mt-3">Crear Usuario</button>
+            <button type="submit" class="btn btn-success mt-3">Registrar cliente</button>
             <a href="{{ route('home') }}" class="btn btn-secondary mt-3">Cancelar</a>
         </form>
     </div>

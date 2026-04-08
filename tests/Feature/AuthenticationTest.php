@@ -26,8 +26,7 @@ class AuthenticationTest extends TestCase
     {
         parent::setUp();
         
-        // Crear rol Administrador
-        Role::create(['name' => 'Administrador']);
+        Role::findOrCreate('Administrador', 'web');
         
         // Limpiar caché de intentos
         Cache::flush();

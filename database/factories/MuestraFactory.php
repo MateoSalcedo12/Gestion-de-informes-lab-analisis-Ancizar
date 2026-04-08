@@ -23,7 +23,7 @@ class MuestraFactory extends Factory
             'ARnD',
         ];
 
-        $estados = ['Bueno', 'Regular', 'Malo'];
+        $estados = ['Pendiente', 'En Proceso', 'Completado', 'Rechazado'];
 
         return [
             'codigo_muestra' => 'TEST-' . $this->faker->unique()->numberBetween(1000, 9999),

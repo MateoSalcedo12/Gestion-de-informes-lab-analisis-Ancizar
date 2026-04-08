@@ -21,6 +21,8 @@ use App\Http\Controllers\ReportController;
 use App\Http\Controllers\MuestraController;
 use App\Http\Controllers\ExcelController;
 use App\Http\Controllers\ExcelDataController;
+use App\Http\Controllers\AdminClienteController;
+use App\Http\Controllers\ClientePortalController;
 
 
 // ============================================================================
@@ -45,11 +47,17 @@ Route::redirect('/', '/login');
 Route::get('/home', [HomeController::class, 'index'])->name('home');
 Route::get('/usuario/profile', [UserController::class, 'editProfile'])->name('usuario.editProfile');
 Route::put('/usuario/update', [UserController::class, 'updateProfile'])->name('usuario.updateProfile');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/cliente/panel', [ClientePortalController::class, 'panel'])->name('cliente.panel');
+    Route::get('/cliente/muestras/{id}/informe-pdf', [MuestraController::class, 'informePdfCliente'])->name('cliente.muestras.informe.pdf');
+});
 // ============================================================================
 // RUTAS PROTEGIDAS POR AUTENTICACIÓN DE ADMINISTRADOR
 // ============================================================================
 
 Route::middleware('admin.auth')->group(function () {
+        Route::get('/admin/clientes', [AdminClienteController::class, 'index'])->name('admin.clientes.index');
         // Rutas de administración de usuarios
         Route::get('/admin/edit/{id}', [AdminController::class, 'edit'])->name('admin.edit');
         Route::put('/admin/update/{id}', [AdminController::class, 'update'])->name('admin.update');

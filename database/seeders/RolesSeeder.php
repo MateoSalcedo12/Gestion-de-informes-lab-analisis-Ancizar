@@ -14,9 +14,10 @@ class RolesSeeder extends Seeder
      */
     public function run(): void
     {
-        // Verifica si el rol ya existe antes de crearlo
-        if (!Role::where('name', 'Administrador')->exists()) {
-            Role::create(['name' => 'Administrador']);
+        $roles = ['Administrador', 'Cliente', 'Profesor', 'Director'];
+
+        foreach ($roles as $name) {
+            Role::findOrCreate($name, 'web');
         }
     }
 }

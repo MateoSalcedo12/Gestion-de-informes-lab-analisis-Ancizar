@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Muestra;
 use App\Models\ResultadoLaboratorio;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 use Barryvdh\DomPDF\Facade\Pdf;
 // use PhpOffice\PhpSpreadsheet\IOFactory; // Temporalmente deshabilitado
@@ -117,23 +118,10 @@ class MuestraController extends Controller
                 $query->where('fecha_coleccion', '<=', $request->fecha_coleccion_hasta);
             }
 
-            // Verificar si hay filtros activos
-            $hasFilters = $request->hasAny([
-                'fecha_ins_desde', 'fecha_ins_hasta', 'fecha_asig_desde', 'fecha_asig_hasta', 
-                'fecha_asignacion_desde', 'fecha_asignacion_hasta', 'fecha_analisis_desde', 
-                'fecha_analisis_hasta', 'fecha_emision_desde', 'fecha_emision_hasta', 
-                'fecha_disposicion_desde', 'fecha_disposicion_hasta', 'fecha_coleccion_desde', 
-                'fecha_coleccion_hasta', 'codigo_muestra', 'codigo_informe', 'lugar_toma', 
-                'aspecto', 'tipo_agua', 'recibido_por', 'parametros', 'asignado_a'
-            ]);
-            
-            // Si hay filtros activos, mostrar TODOS los resultados filtrados
-            // Si no hay filtros, mostrar solo las primeras 30 para no sobrecargar el dashboard
-            if ($hasFilters) {
-                $muestras = $query->orderBy('id', 'asc')->get();
-            } else {
-                $muestras = $query->orderBy('id', 'asc')->limit(30)->get();
-            }
+            $perPage = (int) $request->input('per_page', 25);
+            $perPage = min(100, max(10, $perPage));
+
+            $muestras = $query->orderBy('id', 'asc')->paginate($perPage)->withQueryString();
 
             // Estadísticas para el dashboard (sobre TODAS las muestras, no paginadas)
             $total = Muestra::count();
@@ -160,9 +148,9 @@ class MuestraController extends Controller
                 'total' => $total,
                 'pendientes' => $porEstado['Pendiente'] ?? 0,
                 'en_proceso' => $porEstado['En Proceso'] ?? 0,
-                'completadas' => $cumplimientoTiempo['Cumple'] ?? 0,
-                'rechazadas' => $cumplimientoTiempo['No cumple'] ?? 0,
-                'buenos' => $porEstado['Bueno'] ?? 0,
+                'completadas' => $cumplimientoTiempo['Cumple'] ?? ($porEstado['Completado'] ?? 0),
+                'rechazadas' => $cumplimientoTiempo['No cumple'] ?? ($porEstado['Rechazado'] ?? 0),
+                'buenos' => $porEstado['Pendiente'] ?? 0,  // "Bueno" ahora se mapea a "Pendiente"
                 'no_cumple_tiempo' => $cumplimientoTiempo['No cumple'] ?? 0,
                 'no_cumple_reporte' => $cumplimientoReporte['No Cumple'] ?? 0,
                 'por_estado' => $porEstado,
@@ -171,9 +159,22 @@ class MuestraController extends Controller
             ];
 
         } catch (\Throwable $e) {
-            // Fallback sin BD: usar datos cacheados en sesión si existen
+            // Fallback sin BD: usar datos cacheados en sesión si existen (paginado en memoria)
             $cache = session()->get('muestras_cache', collect());
-            $muestras = $cache;
+            $page = max(1, (int) $request->input('page', 1));
+            $perPage = min(100, max(10, (int) $request->input('per_page', 25)));
+            $totalCache = $cache->count();
+            $items = $cache->slice(($page - 1) * $perPage, $perPage)->values();
+            $muestras = new LengthAwarePaginator(
+                $items,
+                $totalCache,
+                $perPage,
+                $page,
+                [
+                    'path' => $request->url(),
+                    'query' => $request->query(),
+                ]
+            );
 
             // Construir estadísticas desde colección
             $total = $cache->count();
@@ -897,6 +898,28 @@ class MuestraController extends Controller
         }
     }
 
+    /**
+     * Descarga de informe PDF para usuarios con rol Cliente (solo sus muestras).
+     */
+    public function informePdfCliente(Request $request, $id)
+    {
+        $user = $request->user();
+        if (! $user || ! $user->hasRole('Cliente')) {
+            abort(403);
+        }
+
+        $muestra = Muestra::findOrFail($id);
+
+        $own = ($muestra->email === $user->email)
+            || ($muestra->cliente !== null && trim((string) $muestra->cliente) === trim($user->name));
+
+        if (! $own) {
+            abort(403);
+        }
+
+        return $this->informePdf($id);
+    }
+
     public function getEstadisticas()
     {
         try {
@@ -923,7 +946,7 @@ class MuestraController extends Controller
                 'completadas' => $cumplimientoTiempo['Cumple'] ?? 0,
                 'en_proceso' => $porEstado['En Proceso'] ?? 0,
                 'pendientes' => $porEstado['Pendiente'] ?? 0,
-                'buenos' => $porEstado['Bueno'] ?? 0,
+                'buenos' => $porEstado['Pendiente'] ?? 0,  // "Bueno" ahora se mapea a "Pendiente"
                 'rechazadas' => $cumplimientoTiempo['No cumple'] ?? 0,
                 'no_cumple_tiempo' => $cumplimientoTiempo['No cumple'] ?? 0,
                 'no_cumple_reporte' => $cumplimientoReporte['No Cumple'] ?? 0,
@@ -1012,7 +1035,7 @@ class MuestraController extends Controller
             }
             
             // Establecer valores por defecto
-            $datosMuestra['estado'] = $datosMuestra['estado'] ?? 'Bueno';
+            $datosMuestra['estado'] = $datosMuestra['estado'] ?? 'Pendiente';
             $datosMuestra['cumplimiento_tiempo_analisis'] = $datosMuestra['cumplimiento_tiempo_analisis'] ?? 'Cumple';
             $datosMuestra['cumplimiento_reporte'] = $datosMuestra['cumplimiento_reporte'] ?? 'Cumple';
             

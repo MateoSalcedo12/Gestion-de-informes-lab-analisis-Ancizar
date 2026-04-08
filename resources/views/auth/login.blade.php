@@ -96,8 +96,8 @@
                     </a>
                 </div>
 
-                <!-- CAPTCHA (se muestra después de 3 intentos fallidos) -->
-                @if(session('login_attempts') >= 3 || $errors->has('captcha'))
+                <!-- CAPTCHA (solo si está activado en config y tras 3 intentos fallidos) -->
+                @if(config('services.recaptcha_login_enabled') && (session('login_attempts') >= 3 || $errors->has('captcha')))
                 <div class="captcha-container">
                     <div class="captcha-warning">
                         <i class="fas fa-shield-alt"></i>
@@ -116,7 +116,7 @@
                 @if(session('login_attempts') > 0 && session('login_attempts') < 3)
                 <div class="attempts-warning">
                     <i class="fas fa-exclamation-circle"></i>
-                    <span>Intentos fallidos: {{ session('login_attempts') }}/3. Después de 3 intentos se requerirá CAPTCHA.</span>
+                    <span>Intentos fallidos: {{ session('login_attempts') }}/3.@if(config('services.recaptcha_login_enabled')) Después de 3 intentos se requerirá CAPTCHA.@endif</span>
                 </div>
                 @endif
 
@@ -129,6 +129,17 @@
                     </div>
                 </button>
             </form>
+
+            <div class="register-section" role="region" aria-label="Registro de clientes">
+                <div class="register-section-divider">
+                    <span>O si es cliente nuevo</span>
+                </div>
+                <a href="{{ route('register') }}" class="register-section-link">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Crear cuenta de cliente</span>
+                </a>
+                <p class="register-section-hint">El personal del laboratorio usa la cuenta de administrador; los clientes se registran aquí.</p>
+            </div>
 
             <!-- Footer -->
             <div class="login-footer">
@@ -606,6 +617,63 @@
 
 .login-btn.loading span {
     opacity: 0.7;
+}
+
+.register-section {
+    margin-top: 1.75rem;
+    text-align: center;
+}
+
+.register-section-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    color: #9ca3af;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.register-section-divider::before,
+.register-section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(24, 72, 102, 0.2), transparent);
+}
+
+.register-section-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.85rem 1.25rem;
+    border-radius: 12px;
+    border: 2px solid #184866;
+    background: rgba(24, 72, 102, 0.06);
+    color: #184866;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.register-section-link:hover {
+    background: rgba(24, 72, 102, 0.12);
+    color: #0f2d3f;
+    text-decoration: none;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(24, 72, 102, 0.15);
+}
+
+.register-section-hint {
+    margin: 0.75rem 0 0;
+    font-size: 0.78rem;
+    color: #6b7280;
+    line-height: 1.4;
 }
 
 .login-footer {

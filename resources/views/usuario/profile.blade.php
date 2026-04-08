@@ -3,7 +3,8 @@
 @section('title', 'Editar Perfil')
 
 @section('content_header')
-    <h1>Editar Perfil</h1>
+    <h1>Mi perfil</h1>
+    <p class="text-muted mb-0">Actualice su nombre, correo o contraseña.</p>
 @endsection
 
 @section('content')
@@ -42,8 +43,8 @@
                 <input type="password" name="password_confirmation" class="form-control">
             </div>
 
-            <button type="submit" class="btn btn-success mt-3">Guardar Cambios</button>
-            <a href="{{ route('home') }}" class="btn btn-secondary mt-3">Cancelar</a>
+            <button type="submit" class="btn btn-success mt-3">Guardar cambios</button>
+            <a href="{{ auth()->user()->hasRole('Administrador') ? route('admin.dashboard') : route('cliente.panel') }}" class="btn btn-secondary mt-3">Volver</a>
         </form>
     </div>
 @endsection

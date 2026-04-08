@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
 class RegisterController extends Controller
 {
@@ -48,9 +49,11 @@ class RegisterController extends Controller
      */
     protected function validator(array $data)
     {
+        $data['name'] = User::normalizeName($data['name'] ?? '');
+
         return Validator::make($data, [
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+            'name' => ['required', 'string', 'max:255', Rule::unique('users', 'name')],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ]);
     }
@@ -64,13 +67,12 @@ class RegisterController extends Controller
     protected function create(array $data)
     {
         $user = User::create([
-            'name' => $data['name'],
+            'name' => User::normalizeName($data['name'] ?? ''),
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
         ]);
     
-        // Asigna el rol de "Administrador" por defecto
-        $user->assignRole('Administrador');
+        $user->syncRoles(['Cliente']);
     
         return $user;
     }

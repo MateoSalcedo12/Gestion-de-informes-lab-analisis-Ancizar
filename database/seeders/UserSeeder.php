@@ -2,45 +2,28 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\User;
+use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
 class UserSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * Garantiza la cuenta administrador sin borrar otros usuarios (clientes registrados no se tocan).
+     * Puede ejecutarse varias veces: si el admin ya existe, no cambia su contraseña; sí reasigna el rol.
      */
     public function run(): void
     {
-        // Crear usuario Administrador si no existe
-        if (!User::where('email', 'admin@laab.com')->exists()) {
-            $admin = User::create([
-                'name' => 'Admin User',
-                'email' => 'admin@laab.com',
+        $adminEmail = strtolower(trim((string) config('laab.admin_email', 'admin@laab.com')));
+
+        $admin = User::firstOrCreate(
+            ['email' => $adminEmail],
+            [
+                'name' => 'Administrador LAAB',
                 'password' => Hash::make('admin123'),
-            ]);
-            $admin->assignRole('Administrador');
-        }
+            ]
+        );
 
-        // Crear usuario Profesor si no existe
-        if (!User::where('email', 'profesor@example.com')->exists()) {
-            $profesor = User::create([
-                'name' => 'Profesor User',
-                'email' => 'profesor@example.com',
-                'password' => Hash::make('password123'),
-            ]);
-            $profesor->assignRole('Profesor');
-        }
-
-        // Crear usuario Director si no existe
-        if (!User::where('email', 'director@example.com')->exists()) {
-            $director = User::create([
-                'name' => 'Director User',
-                'email' => 'director@example.com',
-                'password' => Hash::make('password123'),
-            ]);
-            $director->assignRole('Director');
-        }
+        $admin->syncRoles(['Administrador']);
     }
 }

@@ -175,8 +175,8 @@ Error: Class "ZipArchive" not found
 ### ❌ Puerto 8000 ya en uso
 
 ```bash
-# Usar otro puerto
-php artisan serve --port=8080
+# Usar otro puerto (p. ej. si 8000 está ocupado o 8080 lo usa Apache)
+php artisan serve --port=8001
 ```
 
 ---

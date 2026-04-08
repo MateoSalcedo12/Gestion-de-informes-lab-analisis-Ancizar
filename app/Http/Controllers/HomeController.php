@@ -44,12 +44,14 @@ class HomeController extends Controller
         $user = Auth::user(); // Obtener usuario autenticado
 
         if ($user->hasRole('Administrador')) {
-            // Redirigir al dashboard de administrador
             return redirect()->route('admin.dashboard');
         }
 
-        // Si no tiene el rol de Administrador, error 403
-        return abort(403, 'Acceso no autorizado. Solo los administradores pueden acceder al sistema.');
+        if ($user->hasRole('Cliente')) {
+            return redirect()->route('cliente.panel');
+        }
+
+        return abort(403, 'Acceso no autorizado.');
     }
 
     /**

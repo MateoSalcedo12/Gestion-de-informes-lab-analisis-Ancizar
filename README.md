@@ -1,66 +1,170 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🧪 Sistema de Gestión de Muestras de Laboratorio
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 📋 Descripción
+Sistema completo de gestión de muestras de laboratorio desarrollado en Laravel con 2,298 muestras registradas y funcionalidades completas de importación/exportación.
 
-## About Laravel
+## 🚀 Instalación Rápida
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### Requisitos Previos
+- **PHP 8.2 o superior**
+- **Composer**
+- **Visual Studio Code** (recomendado)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Pasos de Instalación
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+#### 1. Instalar PHP
+1. Descargar PHP desde [php.net](https://php.net)
+2. Instalar siguiendo las instrucciones del instalador
+3. Verificar instalación: `php --version`
 
-## Learning Laravel
+#### 2. Instalar Composer
+1. Descargar Composer desde [getcomposer.org](https://getcomposer.org)
+2. Instalar siguiendo las instrucciones del instalador
+3. Verificar instalación: `composer --version`
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+#### 3. Configurar el Proyecto
+1. Abrir **Visual Studio Code**
+2. Abrir la carpeta del proyecto: `File > Open Folder`
+3. Abrir terminal en VS Code: `Ctrl + `` (backtick)
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+#### 4. Instalar Dependencias
+```bash
+composer install
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+#### 5. Iniciar el Servidor
+```bash
+php artisan serve
+```
 
-## Laravel Sponsors
+#### 6. Acceder al Sistema
+Abrir navegador y ir a: `http://localhost:8000`
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 📊 Datos del Sistema
 
-### Premium Partners
+### Base de Datos
+- **Tipo:** SQLite
+- **Archivo:** `database/database.sqlite`
+- **Muestras registradas:** 2,298
+- **Usuarios:** Administrador configurado
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+### Credenciales de Acceso
+- **Usuario:** admin@laab.com
+- **Contraseña:** admin123
+- **URL Dashboard:** `http://localhost:8000/admin/dashboard`
+- **Usuarios demo adicionales:** `director@example.com` y `profesor@example.com` (contraseña `password123`)
 
-## Contributing
+## 🛠️ Funcionalidades
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### ✅ Gestión de Muestras
+- Ver lista de muestras (2,298 registradas)
+- Crear nuevas muestras
+- Editar muestras existentes
+- Eliminar muestras
+- Filtros avanzados
 
-## Code of Conduct
+### ✅ Importación/Exportación
+- Importar desde archivos Excel
+- Exportar a CSV
+- Procesamiento de datos masivos
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### ✅ Dashboard Administrativo
+- Estadísticas en tiempo real
+- Gráficos interactivos
+- Métricas de cumplimiento
+- Reportes detallados
 
-## Security Vulnerabilities
+### ✅ Sistema de Roles
+- Administrador (acceso completo)
+- Director (acceso a reportes)
+- Profesor (acceso limitado)
+- Usuario (acceso básico)
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 🔧 Comandos Útiles
 
-## License
+### Verificar Estado del Sistema
+```bash
+php scripts/verificar_datos.php
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Limpiar Caché
+```bash
+php artisan cache:clear
+php artisan config:clear
+php artisan view:clear
+```
+
+### Ver Rutas del Sistema
+```bash
+php artisan route:list
+```
+
+### Recargar Datos de Ejemplo
+```bash
+php artisan datos:ejemplo
+```
+
+## ✉️ Recuperación de Contraseña con Mailtrap (Pruebas)
+1. Crear cuenta en `https://mailtrap.io` y obtener credenciales SMTP.
+2. Configurar en `.env`:
+```
+MAIL_MAILER=smtp
+MAIL_HOST=sandbox.smtp.mailtrap.io
+MAIL_PORT=587
+MAIL_USERNAME=xxxxxxxxxxxxxx
+MAIL_PASSWORD=xxxxxxxxxxxxxx
+MAIL_ENCRYPTION=tls
+MAIL_FROM_ADDRESS=notificaciones@laab.local
+MAIL_FROM_NAME="LAAB"
+```
+3. Ejecutar: `php artisan config:clear`.
+4. Probar en: `http://localhost:8000/password/reset`.
+
+## 📁 Estructura del Proyecto
+
+```
+proyecto_roles/
+├── app/                    # Lógica de la aplicación
+├── database/              # Base de datos SQLite
+├── resources/views/       # Vistas del sistema
+├── routes/               # Definición de rutas
+├── storage/              # Archivos de almacenamiento
+└── public/               # Archivos públicos
+```
+
+## 🐛 Solución de Problemas
+
+### Error: "composer: comando no encontrado"
+**Solución:** Instalar Composer desde [getcomposer.org](https://getcomposer.org)
+
+### Error: "php: comando no encontrado"
+**Solución:** Instalar PHP desde [php.net](https://php.net)
+
+### Puerto 8000 ya en uso
+**Solución:** Usar otro puerto (por ejemplo `8001`; evite `8080` si Apache u otro servicio ya lo usa)
+```bash
+php artisan serve --port=8001
+```
+
+### Error de permisos
+**Solución:** Ejecutar como administrador o cambiar permisos de la carpeta
+
+## 📞 Soporte
+
+Si tienes problemas con la instalación:
+1. Verificar que PHP y Composer estén instalados correctamente
+2. Verificar que estés en la carpeta correcta del proyecto
+3. Ejecutar `composer install` antes de `php artisan serve`
+
+## 📝 Notas Importantes
+
+- **Base de datos:** Los datos están en `database/database.sqlite`
+- **Archivos Excel:** Se encuentran en `storage/app/private/`
+- **Configuración:** El sistema está configurado para desarrollo local
+- **Seguridad:** Para producción, cambiar `APP_DEBUG=false` en `.env`
+
+---
+
+**Desarrollado por:** [Tu Nombre]  
+**Fecha:** 2024  
+**Versión:** 1.0

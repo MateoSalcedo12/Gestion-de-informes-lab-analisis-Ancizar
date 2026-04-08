@@ -50,65 +50,101 @@ class LoginController extends Controller
      */
     public function login(Request $request)
     {
+        $email = strtolower(trim((string) $request->input('email', '')));
+        $request->merge(['email' => $email]);
+
         // Obtener clave de intentos fallidos
-        $email = $request->input('email');
         $attemptKey = 'login_attempts_' . md5($email);
         $attempts = Cache::get($attemptKey, 0);
 
-        // Validación básica
+        // Validación básica con mensajes personalizados
         $rules = [
             'email' => 'required|email',
             'password' => 'required|string',
         ];
+        
+        $messages = [
+            'email.required' => 'Debe ingresar su correo electrónico institucional.',
+            'email.email' => 'El formato del correo no es válido. Verifique que sea: usuario@umariana.edu.co',
+            'password.required' => 'Debe ingresar su contraseña para continuar.',
+        ];
 
-        // Si hay 3 o más intentos fallidos, requerir CAPTCHA
-        if ($attempts >= 3) {
-            // Validar CAPTCHA solo si está presente
+        // Tras varios fallos, reCAPTCHA solo si está habilitado (evita bloqueos con claves mal configuradas en desarrollo)
+        $recaptchaEnabled = (bool) config('services.recaptcha_login_enabled', false);
+        if ($attempts >= 3 && $recaptchaEnabled) {
             $recaptchaResponse = $request->input('g-recaptcha-response');
-            
-            // Si el CAPTCHA está presente, validarlo
-            if (!empty($recaptchaResponse)) {
-                if (!$this->validateRecaptcha($recaptchaResponse)) {
+
+            if (! empty($recaptchaResponse)) {
+                if (! $this->validateRecaptcha($recaptchaResponse)) {
                     return back()->withErrors([
                         'captcha' => 'Por favor, completa el CAPTCHA correctamente.',
                     ])->withInput($request->only('email'))
-                      ->with('login_attempts', $attempts);
+                        ->with('login_attempts', $attempts);
                 }
             } else {
-                // Si no hay respuesta de CAPTCHA, requerirlo
                 return back()->withErrors([
-                    'captcha' => 'Por favor, completa el CAPTCHA para continuar.',
+                    'captcha' => 'Por seguridad, completa el CAPTCHA para continuar.',
                 ])->withInput($request->only('email'))
-                  ->with('login_attempts', $attempts);
+                    ->with('login_attempts', $attempts);
             }
         }
 
-        $request->validate($rules);
+        $request->validate($rules, $messages);
 
         // Intentar autenticar con el sistema estándar de Laravel
         if (Auth::attempt($request->only('email', 'password'), $request->filled('remember'))) {
-            // Limpiar intentos fallidos en caso de éxito
             Cache::forget($attemptKey);
-            
+
             $request->session()->regenerate();
-            
-            // Redirigir según el rol del usuario
+
             $user = Auth::user();
-            if ($user->hasRole('Administrador')) {
-                return redirect()->intended('/admin/dashboard')
-                    ->with('success', '¡Bienvenido al sistema LAABST!');
-            } else {
-                return redirect()->intended('/home')
-                    ->with('success', '¡Bienvenido al sistema!');
+
+            try {
+                if ($user->hasRole('Administrador')) {
+                    return redirect()->intended('/admin/dashboard')
+                        ->with('success', '¡Bienvenido al sistema LAAB!');
+                }
+
+                if ($user->hasRole('Cliente')) {
+                    return redirect()->intended(route('cliente.panel'))
+                        ->with('success', 'Bienvenido. Aquí puede consultar sus muestras asociadas a su correo.');
+                }
+            } catch (\Throwable $e) {
+                \Log::error('Login: error al comprobar rol (¿migraciones/seeders de Spatie?)', [
+                    'message' => $e->getMessage(),
+                ]);
+                Auth::logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+
+                return back()->withErrors([
+                    'email' => 'El sistema de permisos no está disponible. Ejecute: php artisan migrate --force y php artisan db:seed.',
+                ])->withInput($request->only('email'));
             }
+
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return back()->withErrors([
+                'email' => 'Esta cuenta no tiene un rol válido para acceder al sistema.',
+            ])->withInput($request->only('email'));
         }
 
         // Incrementar intentos fallidos
         $attempts++;
         Cache::put($attemptKey, $attempts, now()->addMinutes(30));
 
+        // Mensajes más amigables según intentos
+        $errorMessage = 'Las credenciales ingresadas son incorrectas. ';
+        if ($attempts >= 3 && (bool) config('services.recaptcha_login_enabled', false)) {
+            $errorMessage .= 'Por su seguridad, debe completar el CAPTCHA para continuar.';
+        } else {
+            $errorMessage .= 'Verifique su correo y contraseña. Si olvidó su contraseña, use "Recuperar contraseña".';
+        }
+        
         return back()->withErrors([
-            'email' => 'Las credenciales proporcionadas no coinciden con nuestros registros.',
+            'email' => $errorMessage,
         ])->withInput($request->only('email'))
           ->with('login_attempts', $attempts);
     }

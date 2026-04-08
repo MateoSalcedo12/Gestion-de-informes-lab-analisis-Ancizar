@@ -53,6 +53,23 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
     ];
 
+    public function setEmailAttribute(string $value): void
+    {
+        $this->attributes['email'] = strtolower(trim($value));
+    }
+
+    public function setNameAttribute(string $value): void
+    {
+        $this->attributes['name'] = self::normalizeName($value);
+    }
+
+    public static function normalizeName(?string $name): string
+    {
+        $name = trim((string) $name);
+
+        return trim(preg_replace('/\s+/u', ' ', $name));
+    }
+
     /**
      * Relación muchos a muchos con subjects (asignaturas).
      * 

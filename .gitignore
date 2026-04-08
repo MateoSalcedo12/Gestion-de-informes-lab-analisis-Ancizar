@@ -19,3 +19,16 @@ yarn-error.log
 /.idea
 /.vscode
 /.zed
+
+# Entorno / copias locales
+.cursor/
+labb ambiental/
+labb repo/
+
+# Temporal / depuración
+import.log
+check_counts.php
+check_tables.php
+
+# UI UX Pro Max skill (Python search scripts)
+.cursor/skills/ui-ux-pro-max/scripts/__pycache__/

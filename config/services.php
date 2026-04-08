@@ -35,4 +35,14 @@ return [
         ],
     ],
 
+    /*
+    | Login tras N intentos fallidos: exige reCAPTCHA solo si está activado.
+    | Por defecto desactivado en local para evitar bloqueos si las claves no están bien puestas.
+    | En producción: establecer LOGIN_RECAPTCHA_ENABLED=true en .env
+    */
+    'recaptcha_login_enabled' => filter_var(
+        env('LOGIN_RECAPTCHA_ENABLED', env('APP_ENV') === 'production'),
+        FILTER_VALIDATE_BOOLEAN
+    ),
+
 ];

@@ -48,7 +48,8 @@ return [
     */
 
     'google_fonts' => [
-        'allowed' => true,
+        /* Fira Sans + Fira Code se cargan en master (tema LAAB / UI UX Pro Max) */
+        'allowed' => false,
     ],
 
     /*
@@ -113,11 +114,11 @@ return [
         'enabled' => true,
         'mode' => 'fullscreen',
         'img' => [
-            'path' => 'vendor/adminlte/dist/img/AdminLTELogo.png',
-            'alt' => 'AdminLTE Preloader Image',
+            'path' => 'images/logoo-removebg-preview.png',
+            'alt' => 'Laboratorio de Análisis Ambiental',
             'effect' => 'animation__shake',
-            'width' => 60,
-            'height' => 60,
+            'width' => 64,
+            'height' => 64,
         ],
     ],
 
@@ -154,8 +155,8 @@ return [
 
     'layout_topnav' => null,
     'layout_boxed' => null,
-    'layout_fixed_sidebar' => null,
-    'layout_fixed_navbar' => null,
+    'layout_fixed_sidebar' => true,
+    'layout_fixed_navbar' => true,
     'layout_fixed_footer' => null,
     'layout_dark_mode' => null,
 
@@ -171,7 +172,7 @@ return [
     |
     */
 
-    'classes_auth_card' => 'card-outline card-primary',
+    'classes_auth_card' => 'card-outline card-light elevation-4',
     'classes_auth_header' => '',
     'classes_auth_body' => '',
     'classes_auth_footer' => '',
@@ -294,82 +295,50 @@ return [
     */
 
     'menu' => [
-        // Navbar items:
         [
             'type' => 'fullscreen-widget',
             'topnav_right' => true,
         ],
-
-        // Sidebar items:
+        ['header' => 'lab_section_main'],
         [
-            'text' => 'Dashboard',
-            'url' => 'admin/dashboard',
+            'text' => 'Panel principal',
+            'route' => 'admin.dashboard',
             'icon' => 'fas fa-fw fa-tachometer-alt',
+            'active' => ['admin/dashboard*'],
         ],
-        ['header' => 'account_settings'],
         [
-            'text' => 'profile',
-            'url' => 'usuario/profile',
+            'text' => 'Mis muestras',
+            'route' => 'cliente.panel',
+            'icon' => 'fas fa-fw fa-list-alt',
+            'active' => ['cliente/panel', 'cliente/muestras/*'],
+        ],
+        [
+            'text' => 'Clientes',
+            'route' => 'admin.clientes.index',
+            'icon' => 'fas fa-fw fa-users',
+            'active' => ['admin/clientes*', 'admin/create*', 'admin/edit/*'],
+        ],
+        ['header' => 'lab_section_ops'],
+        [
+            'text' => 'Importar datos',
+            'route' => 'muestras.mostrar-importar',
+            'icon' => 'fas fa-fw fa-file-upload',
+        ],
+        [
+            'text' => 'Informes',
+            'route' => 'reports.index',
+            'icon' => 'fas fa-fw fa-file-alt',
+        ],
+        [
+            'text' => 'Vista Excel',
+            'route' => 'excel.datos',
+            'icon' => 'fas fa-fw fa-table',
+        ],
+        ['header' => 'lab_section_account'],
+        [
+            'text' => 'Mi perfil',
+            'route' => 'usuario.editProfile',
             'icon' => 'fas fa-fw fa-user',
-        ],
-        [
-            'text' => 'change_password',
-            'url' => 'admin/settings',
-            'icon' => 'fas fa-fw fa-lock',
-        ],
-        [
-            'text' => 'multilevel',
-            'icon' => 'fas fa-fw fa-share',
-            'submenu' => [
-                [
-                    'text' => 'level_one',
-                    'url' => '#',
-                ],
-                [
-                    'text' => 'level_one',
-                    'url' => '#',
-                    'submenu' => [
-                        [
-                            'text' => 'level_two',
-                            'url' => '#',
-                        ],
-                        [
-                            'text' => 'level_two',
-                            'url' => '#',
-                            'submenu' => [
-                                [
-                                    'text' => 'level_three',
-                                    'url' => '#',
-                                ],
-                                [
-                                    'text' => 'level_three',
-                                    'url' => '#',
-                                ],
-                            ],
-                        ],
-                    ],
-                ],
-                [
-                    'text' => 'level_one',
-                    'url' => '#',
-                ],
-            ],
-        ],
-        ['header' => 'labels'],
-        [
-            'text' => 'important',
-            'icon_color' => 'red',
-            'url' => '#',
-        ],
-        [
-            'text' => 'warning',
-            'icon_color' => 'yellow',
-            'url' => '#',
-        ],
-        [
-            'text' => 'information',
-            'icon_color' => 'cyan',
-            'url' => '#',
         ],
     ],
 
@@ -393,6 +362,7 @@ return [
         JeroenNoten\LaravelAdminLte\Menu\Filters\ClassesFilter::class,
         JeroenNoten\LaravelAdminLte\Menu\Filters\LangFilter::class,
         JeroenNoten\LaravelAdminLte\Menu\Filters\DataFilter::class,
+        App\Menu\Filters\LaabMenuFilter::class,
     ],
 
     /*

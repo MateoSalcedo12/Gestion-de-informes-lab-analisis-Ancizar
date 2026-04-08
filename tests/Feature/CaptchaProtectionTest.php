@@ -24,7 +24,7 @@ class CaptchaProtectionTest extends TestCase
     {
         parent::setUp();
         
-        Role::create(['name' => 'Administrador']);
+        Role::findOrCreate('Administrador', 'web');
         
         $this->testUser = User::factory()->create([
             'email' => 'captcha@test.com',

@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 use Spatie\Permission\Models\Role;
 
 class UserController extends Controller
@@ -39,8 +40,7 @@ class UserController extends Controller
             'password' => Hash::make($data['password']),
         ]);
 
-        // Asignar rol de Administrador al usuario
-        $user->assignRole('Administrador');
+        $user->syncRoles(['Cliente']);
 
         return redirect()->route('usuarios.index')->with('success', 'Usuario creado con éxito.');
     }
@@ -91,11 +91,12 @@ class UserController extends Controller
     {
         $usuario = Auth::user(); // Usuario autenticado
     
-        // Validación de los datos
+        $request->merge(['name' => User::normalizeName($request->input('name'))]);
+
         $data = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email,' . $usuario->id,
-            'password' => 'nullable|string|min:8|confirmed',
+            'name' => ['required', 'string', 'max:255', Rule::unique('users', 'name')->ignore($usuario->id)],
+            'email' => ['required', 'email', Rule::unique('users', 'email')->ignore($usuario->id)],
+            'password' => ['nullable', 'string', 'min:8', 'confirmed'],
         ]);
     
         // Actualización del perfil
@@ -105,7 +106,11 @@ class UserController extends Controller
             'password' => $data['password'] ? Hash::make($data['password']) : $usuario->password,
         ]);
     
-        return redirect()->route('home')->with('success', 'Perfil actualizado con éxito.');
+        $dest = $usuario->hasRole('Administrador')
+            ? route('admin.dashboard')
+            : route('cliente.panel');
+
+        return redirect()->to($dest)->with('success', 'Perfil actualizado con éxito.');
     }
     
 }

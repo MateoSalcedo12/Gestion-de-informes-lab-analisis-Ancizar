@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
-use Spatie\Permission\Models\Role;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 
 class AdminController extends Controller
 {
@@ -15,12 +15,17 @@ class AdminController extends Controller
         return view('admin.create');
     }
 
+    /**
+     * Alta manual de clientes (RF1); nunca crea otro administrador.
+     */
     public function store(Request $request)
     {
+        $request->merge(['name' => User::normalizeName($request->input('name'))]);
+
         $data = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users',
-            'password' => 'required|string|min:8|confirmed',
+            'name' => ['required', 'string', 'max:255', Rule::unique('users', 'name')],
+            'email' => ['required', 'email', Rule::unique('users', 'email')],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
         ]);
 
         $usuario = User::create([
@@ -29,18 +34,21 @@ class AdminController extends Controller
             'password' => Hash::make($data['password']),
         ]);
 
-        $usuario->assignRole('Administrador');
+        $usuario->syncRoles(['Cliente']);
 
-        return redirect()->route('home')->with('success', 'Usuario creado con éxito.');
+        return redirect()->route('admin.clientes.index')->with('success', 'Cliente registrado correctamente.');
     }
 
     public function edit($id)
     {
         $usuario = User::findOrFail($id);
 
-        // Evitar que un administrador edite su propio perfil
         if ($usuario->id === Auth::id()) {
-            return redirect()->route('home')->withErrors('No puedes editar tu propio perfil.');
+            return redirect()->route('home')->withErrors('No puedes editar tu propio perfil desde aquí.');
+        }
+
+        if ($usuario->hasRole('Administrador')) {
+            return redirect()->route('admin.clientes.index')->withErrors('La cuenta administrador se gestiona desde «Mi perfil».');
         }
 
         return view('admin.edit', compact('usuario'));
@@ -51,13 +59,19 @@ class AdminController extends Controller
         $usuario = User::findOrFail($id);
 
         if ($usuario->id === Auth::id()) {
-            return redirect()->route('home')->withErrors('No puedes actualizar tu propio perfil.');
+            return redirect()->route('home')->withErrors('No puedes actualizar tu propio perfil desde aquí.');
         }
 
+        if ($usuario->hasRole('Administrador')) {
+            return redirect()->route('admin.clientes.index')->withErrors('La cuenta administrador no se modifica desde aquí.');
+        }
+
+        $request->merge(['name' => User::normalizeName($request->input('name'))]);
+
         $data = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email,' . $id,
-            'password' => 'nullable|string|min:8|confirmed',
+            'name' => ['required', 'string', 'max:255', Rule::unique('users', 'name')->ignore($id)],
+            'email' => ['required', 'email', Rule::unique('users', 'email')->ignore($id)],
+            'password' => ['nullable', 'string', 'min:8', 'confirmed'],
         ]);
 
         $usuario->update([
@@ -66,7 +80,9 @@ class AdminController extends Controller
             'password' => $data['password'] ? bcrypt($data['password']) : $usuario->password,
         ]);
 
-        return redirect()->route('home')->with('success', 'Usuario actualizado con éxito.');
+        $usuario->syncRoles(['Cliente']);
+
+        return redirect()->route('admin.clientes.index')->with('success', 'Cliente actualizado correctamente.');
     }
 
     public function destroy($id)
@@ -74,11 +90,15 @@ class AdminController extends Controller
         $usuario = User::findOrFail($id);
 
         if ($usuario->id === Auth::id()) {
-            return redirect()->route('home')->withErrors('No puedes eliminar tu propio perfil.');
+            return redirect()->route('home')->withErrors('No puedes eliminar tu propio usuario.');
+        }
+
+        if ($usuario->email === config('laab.admin_email')) {
+            return redirect()->route('admin.clientes.index')->withErrors('No se puede eliminar la cuenta de administrador del laboratorio.');
         }
 
         $usuario->delete();
 
-        return redirect()->route('home')->with('success', 'Usuario eliminado con éxito.');
+        return redirect()->route('admin.clientes.index')->with('success', 'Usuario eliminado correctamente.');
     }
 }
